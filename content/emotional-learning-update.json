@@ -1,0 +1,67 @@
+{
+  "plasticityClaim": {
+    "statement": "Animal studies distinguish changes in how readily a circuit adapts, changes in behavior in the moment, and evidence of lasting beneficial learning. One does not establish the next.",
+    "takeaway": "What makes a circuit more responsive to experience does not determine what it learns, how long the change lasts, or whether it helps.",
+    "scope": "Research-informed educational explanation; the studies test different animal preparations and outcomes. They do not establish an individual measure of plasticity or a human intervention.",
+    "confidenceRationale": "Three different preparations illustrate the distinction: a synaptic-induction study in rat visual cortex, a receptor-manipulation study in mice, and a five-lab mouse study comparing immediate freezing with later extinction. These studies do not estimate a common effect or establish human benefit.",
+    "addedLimitations": [
+      "In rat visual cortex, prior sensory experience shifted the conditions under which stimulation strengthened or weakened synapses. This is an example of metaplasticity: a change in how readily a circuit undergoes later plasticity, not just how easily it fires right now. It does not establish the same process in human fear learning.",
+      "In a five-lab mouse study, psilocybin reduced freezing during fear-memory retrieval in all five labs. The pooled analysis at 24 and 48 hours did not show a reliable advantage during later extinction under the tested conditions. Lower freezing during retrieval did not establish longer-lasting learning."
+    ],
+    "implication": "Separate the measure of a circuit change from the measure of what was learned. A quieter immediate response is not evidence by itself of durable, useful learning.",
+    "reviewedAt": "2026-12-17",
+    "contentVersion": "2.1",
+    "history": "Added scoped rat synaptic-induction and multi-lab mouse behavior evidence, separating metaplasticity, acute expression and lasting learning without extending findings to humans."
+  },
+  "taxonomyRationale": "The animal studies distinguish local changes in susceptibility to plasticity, structural or behavioral proxies, and later learning outcomes. They do not establish beneficial human learning or clinical efficacy.",
+  "sources": [
+    {
+      "id": "R132",
+      "title": "Experience-dependent modification of synaptic plasticity in visual cortex",
+      "url": "https://doi.org/10.1038/381526a0",
+      "accessDepth": "Publisher record and indexed primary abstract; exact endpoint denominators not independently extracted.",
+      "summary": "In rat visual cortex after light deprivation, stimulation more readily produced lasting synaptic strengthening and less readily produced weakening over the tested frequency range. Prior sensory experience shifted the induction conditions; the experiment did not test emotional learning.",
+      "checkedAt": "2026-12-17",
+      "retractionStatus": "unknown",
+      "sampleSize": null,
+      "design": "Experimental comparison of synaptic plasticity induction across stimulation frequencies after differing visual experience.",
+      "population": "Rat visual cortex; not a test of human learning.",
+      "authors": ["A. Kirkwood", "M. G. Rioult", "M. F. Bear"],
+      "year": 1996
+    },
+    {
+      "id": "R133",
+      "title": "A multi-institutional investigation of psilocybin’s effects on mouse behavior",
+      "url": "https://doi.org/10.1038/s41593-026-02500-z",
+      "accessDepth": "Published primary abstract and selected full-text results for the fear experiment, including Fig. 6.",
+      "summary": "All five laboratories observed less freezing during fear-memory retrieval. At 24 and 48 hours, the pooled analysis found no reliable advantage during extinction; one laboratory observed a small decrease. These findings are limited to the tested mouse paradigms and do not assess human treatment.",
+      "checkedAt": "2026-12-17",
+      "retractionStatus": "unknown",
+      "sampleSize": null,
+      "sampleSizeNote": "The paper reports about 200 animals per experiment across laboratories, not a verified denominator for every Fig. 6 endpoint.",
+      "design": "Five laboratories aligned core mouse protocols; immediate retrieval freezing and later extinction freezing were assessed separately.",
+      "population": "Male and female C57BL/6J mice in controlled laboratory tasks.",
+      "authors": ["Odilia D. Lu", "Katrina White", "Kendall B. Raymond"],
+      "authorListComplete": false,
+      "year": 2026
+    }
+  ],
+  "assertions": [
+    {
+      "claimId": "CL-plasticity",
+      "sourceId": "R132",
+      "relation": "qualifies",
+      "target": "A circuit’s recent sensory history can change the conditions for inducing later synaptic plasticity",
+      "scope": "Supports history-dependent induction in rat visual cortex. Does not measure useful learning, threat-memory updating or a person’s readiness to change.",
+      "studyLineage": "kirkwood-rioult-bear-1996-rat-visual-cortex"
+    },
+    {
+      "claimId": "CL-plasticity",
+      "sourceId": "R133",
+      "relation": "qualifies",
+      "target": "Acute reduction of freezing predicts a reliable advantage in later extinction",
+      "scope": "The acute effect was consistent across five mouse labs; a persistent extinction advantage was not reliable at 24 or 48 hours under the tested conditions. This is not a direct replication of R24’s structural endpoint or a test of human efficacy.",
+      "studyLineage": "lu-white-raymond-2026-five-lab-mouse-behavior"
+    }
+  ]
+}

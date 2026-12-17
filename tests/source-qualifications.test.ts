@@ -10,7 +10,7 @@ const pins={"content/evidence-taxonomy.json": "9db9da1816e278706a8b5f430629dc34c
 
 test('source qualification does not inflate or modify the canonical evidence corpus',()=>{
  for(const [path,pin] of Object.entries(pins))assert.equal(createHash('sha256').update(['content/public.json','content/evidence-assertions.json'].includes(path) ? JSON.stringify(restoreExpectationsBaseline(JSON.parse(readFileSync(path,'utf8'))),null,2)+'\n' : readFileSync(path)).digest('hex'),pin);
- assert.equal(content.claims.length,44);assert.equal(content.sources.length,131);assert.equal(evidenceAssertions.edges.length,196);
+ assert.equal(content.claims.length,44);assert.equal(content.sources.length,133);assert.equal(evidenceAssertions.edges.length,198);
 });
 test('caffeine note preserves attributed uncertainty and distinct measurements',()=>{
  assert.match(note.summary,/sometimes binds with greater affinity/);assert.match(note.summary,/Unestablished does not mean disproven/);

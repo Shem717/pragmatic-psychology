@@ -38,8 +38,8 @@ test('PMR detail route renders each paragraph once and turns its named DOI citat
 
 test('PMR note leaves the canonical corpus and prior relaxation-anxiety qualification unchanged', () => {
   assert.equal(content.claims.length, 44);
-  assert.equal(content.sources.length, 131);
-  assert.equal(evidenceAssertions.edges.length, 196);
+  assert.equal(content.sources.length, 133);
+  assert.equal(evidenceAssertions.edges.length, 198);
   const pins = {
     'content/public.json': 'f6a5be37e6714f23815c620dd3c3fc64eaf4beb288311acf0e738858802bafd3',
     'content/evidence-assertions.json': '939adf08ef7a4d2d8a12670797b50b78631f3ff44641435c04ef77b1cb900b32',

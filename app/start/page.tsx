@@ -14,7 +14,7 @@ const steps = [
 export default function Start() {
   return <>
     <PageIntro scene="quiet" eyebrow="START HERE / A FIVE-MINUTE FIRST SESSION" title="One situation. One useful action." description="A colleague writes, ‘Could you revise this section?’ Try your response in the Perspective Chamber, or read the five-step example first.">
-      <div className="actions"><Link className="button primary" href={revisionRequestHref}>Try the revision request <ArrowRight size={18} aria-hidden="true" /></Link><a href="#worked-example">Read the worked example</a></div>
+      <div className="actions"><Link className="button primary" href={revisionRequestHref}>Try the revision request <ArrowRight size={18} aria-hidden="true" /></Link><Link className="text-link" href="/#first-reading">Try a one-minute exercise</Link><a href="#worked-example">Read the worked example</a></div>
     </PageIntro>
     <div className="guided-path" id="worked-example" role="group" aria-label="A five-step worked example">{steps.map((step, i) => <section className="panel guided-step" key={step.title}>
       <span className="guide-number" aria-hidden="true"><step.icon size={24} /></span>

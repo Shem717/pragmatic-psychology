@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import raw from '@/content/evidence-assertions.json';
+import emotionalLearningUpdate from '@/content/emotional-learning-update.json';
 import type { Claim, Source } from './content';
 const text = z.string().trim().min(1).max(2000);
 export const evidenceAssertionsSchema = z.object({
@@ -11,7 +12,10 @@ export const evidenceAssertionsSchema = z.object({
     target: text, scope: text, studyLineage: text,
   })),
 });
-export const evidenceAssertions = evidenceAssertionsSchema.parse(raw);
+export const evidenceAssertions = evidenceAssertionsSchema.parse({
+  ...raw,
+  edges: [...raw.edges, ...emotionalLearningUpdate.assertions],
+});
 export type EvidenceAssertion = z.infer<typeof evidenceAssertionsSchema>["edges"][number];
 export function reviewedEvidenceEdges(claimId: string, sourceId: string) {
   return evidenceAssertions.edges.filter((edge) => edge.claimId === claimId && edge.sourceId === sourceId);

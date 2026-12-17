@@ -16,6 +16,6 @@ test('expectation synthesis preserves selected context and denominator qualifica
  assert.deepEqual(validateRelationships(),[]);assert.equal(claimFacet(claim.id),undefined);
 });
 test('expectation restoration only removes the exact approved bounded objects',()=>{
- const restored=restoreExpectationsBaseline(content) as typeof content;assert.equal(restored.claims.length,43);assert.equal(restored.sources.length,128);
+ const restored=restoreExpectationsBaseline(content) as typeof content;assert.equal(restored.claims.length,43);assert.equal(restored.sources.length,130);
  const bad=structuredClone(content);bad.claims.find(c=>c.id===claim.id)!.statement='Optimism guarantees acceptance';assert.throws(()=>restoreExpectationsBaseline(bad),/Unexpected interpersonal expectation addition drift/);
 });

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import raw from "@/content/public.json";
+import emotionalLearningUpdate from "@/content/emotional-learning-update.json";
 
 const text = z.string().min(1);
 const publication = z.literal("public-educational");
@@ -163,7 +164,20 @@ export const publicSchema = z.object({
     }),
   ),
 });
-export const content = publicSchema.parse(raw);
+// Keep the earlier reviewed projection intact; apply this scoped editorial release at load time.
+const { addedLimitations, implication, history, ...plasticityRevision } = emotionalLearningUpdate.plasticityClaim;
+export const content = publicSchema.parse({
+  ...raw,
+  sources: [...raw.sources, ...emotionalLearningUpdate.sources],
+  claims: raw.claims.map((claim) => claim.id === "CL-plasticity" ? {
+    ...claim,
+    ...plasticityRevision,
+    limitations: [...claim.limitations, ...addedLimitations],
+    challengeSourceIds: [...claim.challengeSourceIds, ...emotionalLearningUpdate.sources.map((source) => source.id)],
+    implications: [...claim.implications, implication],
+    history: [...claim.history, { date: plasticityRevision.reviewedAt, change: history }],
+  } : claim),
+});
 export type Claim = z.infer<typeof claimSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type Scenario = (typeof content.scenarios)[number];

@@ -6,7 +6,7 @@ const c=content.claims.find(c=>c.id==='CL-expression-experience')!;
 test('numbing qualification retains distinct constructs and safety without a new efficacy claim',()=>{
  assert.equal(c.confidence,'limited');assert.match(c.limitations[4],/should not be treated as proof.*grief removes love.*disappointment removes hope.*time horizons require separate evidence/);
  assert.match(c.notImplied.join(' '),/No obligation.*tolerate mistreatment.*no treatment recommendation/);
- assert.deepEqual(c.sourceIds,['R61','R62','R98','R99']);assert.equal(content.claims.length,44);assert.equal(content.sources.length,131);
+ assert.deepEqual(c.sourceIds,['R61','R62','R98','R99']);assert.equal(content.claims.length,44);assert.equal(content.sources.length,133);
 });
 test('numbing predecessor restoration is exact, idempotent and rejects mutation',()=>{
  const x=restoreNumbingBaseline(content);assert.deepEqual(restoreNumbingBaseline(x),x);

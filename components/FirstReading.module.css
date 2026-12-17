@@ -1,0 +1,35 @@
+.study{color:var(--text,#eee8dc);border-bottom:1px solid #caa9704d;grid-template-columns:34% 1fr;align-items:start;gap:6%;padding:clamp(32px,5vw,88px) 0;display:grid}
+.context h2{font:400 clamp(2.35rem,3.7vw,4.25rem)/1.1 var(--font-display);letter-spacing:-.035em;margin:20px 0 32px}
+.context h2 em{color:var(--gold);display:block}
+.context label,.context p{font-size:.92rem;line-height:1.55;display:block}
+.context select{background:var(--panel);width:100%;color:inherit;font:inherit;border:1px solid #a88b5d;margin:8px 0;padding:14px 10px;font-size:1rem}
+.context p{opacity:.84}
+.desk{background:radial-gradient(ellipse at top right,#b0874220,transparent 65%),var(--panel);box-shadow:inset 0 0 0 5px var(--panel),inset 0 0 0 6px #d5ac5f26;border:1px solid #bfa47370;min-width:0;padding:clamp(20px,3vw,42px);position:relative}
+.desk p{margin:10px 0 14px;font-size:1rem;line-height:1.55}
+.desk .event{font:400 clamp(1.5rem,2.25vw,2.3rem)/1.24 var(--font-display);margin:15px 0 25px}
+.desk button{text-align:left;width:100%;color:inherit;cursor:pointer;background:#889dc10b;border:1px solid #8993a44d;align-items:center;gap:14px;margin:9px 0;padding:13px 16px;font-size:1rem;line-height:1.5;display:flex}
+.desk button:hover,.desk button[aria-pressed=true]{border-color:var(--gold);background:#dbb46412}
+.desk button span,.branch{color:var(--gold)}
+.desk .feedback{padding:8px 0;font-weight:500}
+.branch{border-top:1px solid #d2b37855;align-items:center;gap:9px;padding-top:23px;font-size:1.1rem;display:flex}
+.paths{gap:10px;margin:12px 0;display:flex}
+.paths button{justify-content:center;margin:0;padding:10px 4px;font-size:.94rem}
+.desk button[aria-pressed=true]{box-shadow:inset 4px 0 var(--gold)}
+.practice{color:var(--gold);align-items:center;gap:10px;min-height:44px;font-weight:600;display:inline-flex}
+.desk details{border-bottom:1px solid var(--line-soft)}
+.desk summary{cursor:pointer;color:var(--cyan);padding:14px 0}
+.desk h3{margin:22px 0 8px;line-height:1.35}
+.desk strong{color:var(--cyan)}
+@media (max-width:1000px){.study{grid-template-columns:1fr;gap:16px}
+.context h2{margin:12px 0 18px}
+.context p{margin:0}
+.context select{max-width:430px}
+.desk{padding:22px}
+}
+@media (max-width:700px){.study{scroll-margin-top:-116px}
+}
+@media (max-width:640px){.desk button{gap:10px;padding:12px}
+.paths button{padding-inline:4px}
+.context select{font-size:1rem}
+.context{min-width:0}
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/UI";
+import { EmotionalLearningComparison } from "@/components/evidence/EmotionalLearningComparison";
 export const metadata = {
   title: "The Sovereignty Method",
   alternates: { canonical: "/learn/method" },
@@ -77,6 +78,7 @@ export default function Page() {
           Established therapies have condition-specific evidence. The integrated
           Sovereignty Method remains unvalidated as a standalone treatment.
         </p>
+        <EmotionalLearningComparison />
         <h2>Feelings can remain.</h2>
         <p>
           Chosen conduct, grief, fear and uncertainty can coexist. Failure and

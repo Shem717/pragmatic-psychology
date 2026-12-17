@@ -23,7 +23,7 @@ const canonicalPins = {
 const reviewedNoteHashes = ["ecef5662e5abc001eb50f1dddd2627ecf969153469c2e58ae91c141c84306269", "82c526bfd9de88373a2895bdbc5057deeb286657cf0aeb4d39230f8e6a3a1034"];
 test('PRT and SPACE keep the five canonical files byte-identical and counts unchanged', () => {
   for (const [path, hash] of Object.entries(canonicalPins)) assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'), hash);
-  assert.equal(content.claims.length, 44); assert.equal(content.sources.length, 131); assert.equal(evidenceAssertions.edges.length, 196);
+  assert.equal(content.claims.length, 44); assert.equal(content.sources.length, 133); assert.equal(evidenceAssertions.edges.length, 198);
 });
 test('PRT and SPACE preserve every independently reviewed character and link', () => {
   [prt, space].forEach((note, index) => assert.equal(createHash('sha256').update(JSON.stringify(note)).digest('hex'), reviewedNoteHashes[index]));

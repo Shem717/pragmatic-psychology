@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import raw from '@/content/evidence-taxonomy.json';
+import emotionalLearningUpdate from '@/content/emotional-learning-update.json';
 import type { Claim } from './content';
 import { disciplineSlugs } from './indices';
 export type EvidenceCatalog = Pick<typeof import('./content').content, 'claims' | 'models' | 'disciplines'>;
@@ -32,7 +33,12 @@ export const evidenceTaxonomySchema = z.object({
     disciplineLinks: z.array(disciplineLink),
   })),
 });
-export const evidenceTaxonomy = evidenceTaxonomySchema.parse(raw);
+export const evidenceTaxonomy = evidenceTaxonomySchema.parse({
+  ...raw,
+  claimFacets: raw.claimFacets.map((facet) => facet.claimId === 'CL-plasticity'
+    ? { ...facet, dispositionRationale: emotionalLearningUpdate.taxonomyRationale }
+    : facet),
+});
 export type EvidenceTaxonomy = z.infer<typeof evidenceTaxonomySchema>;
 export type EvidenceDomain = EvidenceTaxonomy['domains'][number];
 export type ClaimFacet = EvidenceTaxonomy['claimFacets'][number];

@@ -1,5 +1,7 @@
 import { ArrowUpRight, ArrowRight, Compass, Focus, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import FirstReading, { FirstReadingLink } from "@/components/FirstReading";
+import { readingCases } from "@/lib/first-reading";
 
 import { content } from "@/lib/content";
 import { ArrivalInstrument } from "@/components/ArrivalInstrument";
@@ -17,14 +19,15 @@ export default function Home() {
           <p className="hero-lede">Explore the interpretations, learned responses and practical capacities that shape how you meet the world.</p>
           <p className="hero-invitation">Compare perspectives. Test ideas. Follow the evidence.</p>
           <div className="actions">
-            <Link className="button primary" href="/explore">Enter the observatory <ArrowRight size={18} aria-hidden="true" /></Link>
-            <Link className="text-link" href="/learn">Explore the curriculum <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <FirstReadingLink />
+            <Link className="text-link" href="/explore">Enter the observatory <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
           <p className="hero-disclosure">Research-informed education · Framework under development</p>
         </div>
         <div className="hero-caption" aria-hidden="true"><span>THE OBSERVATORY</span><i />A world for examining your own.</div>
       </section>
       <div className="home-interior">
+      <FirstReading cases={readingCases} />
       <section className="portal-section" id="method" aria-labelledby="portal-title">
         <div className="portal-heading"><div><span className="eyebrow">CHOOSE YOUR INQUIRY</span><h2 id="portal-title">Different doors. A more deliberate life.</h2></div><span className="portal-count">THREE INSTRUMENTS · EIGHT DISCIPLINES</span></div>
         <div className="world-portals">
