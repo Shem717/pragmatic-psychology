@@ -57,3 +57,30 @@ body .hero-copy .button.primary:active { transform:translateY(1px); box-shadow:i
   body :is(.site-header,.brand-mark,.world-portal,.hero-copy .button.primary,.research-constellation,.research-map-core,.research-filters,.research-claim-index,.dossier-navigation,.dossier-section,.source-record,.research-segmented,.research-segmented button,.instrument-dialog) { background:none !important; color:#000 !important; box-shadow:none !important; border-color:#777 !important; text-shadow:none !important; }
   body .hero-copy h1 { text-shadow:none; }
 }
+
+/* Keep the example with its scenario. The short exercise is a separate route. */
+.start-choices .actions, .start-choices .start-short {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+}
+.start-choices .start-short {
+  margin-top: 6px;
+  gap: 0 8px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.start-choices a.text-link, .start-next .actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding-block: 8px;
+}
+#worked-example { scroll-margin-top: 7rem; }
+@media (max-width: 540px) {
+  .start-choices .actions { flex-direction: column; align-items: flex-start; }
+  .start-choices .start-short { border-top: 1px solid var(--line-soft); padding-top: 6px; }
+}

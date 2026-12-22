@@ -13,10 +13,16 @@ const steps = [
 ];
 export default function Start() {
   return <>
-    <PageIntro scene="quiet" eyebrow="START HERE / A FIVE-MINUTE FIRST SESSION" title="One situation. One useful action." description="A colleague writes, ‘Could you revise this section?’ Try your response in the Perspective Chamber, or read the five-step example first.">
-      <div className="actions"><Link className="button primary" href={revisionRequestHref}>Try the revision request <ArrowRight size={18} aria-hidden="true" /></Link><Link className="text-link" href="/#first-reading">Try a one-minute exercise</Link><a href="#worked-example">Read the worked example</a></div>
+    <PageIntro scene="quiet" eyebrow="START HERE / A FIVE-MINUTE FIRST SESSION" title="One situation. One useful action." description="A colleague writes, ‘Could you revise this section?’ Practice your reply or see how the five steps work.">
+      <div className="start-choices">
+        <div className="actions">
+          <Link className="button primary" href={revisionRequestHref}>Try the revision request <ArrowRight size={18} aria-hidden="true" /></Link>
+          <a className="text-link" href="#worked-example">Read the worked example</a>
+        </div>
+        <div className="start-short"><span>Short on time?</span> <Link className="text-link" href="/#first-reading">Try a one-minute exercise</Link></div>
+      </div>
     </PageIntro>
-    <div className="guided-path" id="worked-example" role="group" aria-label="A five-step worked example">{steps.map((step, i) => <section className="panel guided-step" key={step.title}>
+    <div className="guided-path" id="worked-example" tabIndex={-1} role="group" aria-label="A five-step worked example">{steps.map((step, i) => <section className="panel guided-step" key={step.title}>
       <span className="guide-number" aria-hidden="true"><step.icon size={24} /></span>
       <div><span className="small-label"><span aria-hidden="true">STEP {romanNumeral(i + 1)} OF V</span><span className="sr-only">Step {i + 1} of 5</span></span><h2>{step.title}</h2><p>{step.text}</p><p className="example-line">{step.prompt}</p></div>
     </section>)}</div>
