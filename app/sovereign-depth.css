@@ -59,6 +59,7 @@ body .hero-copy .button.primary:active { transform:translateY(1px); box-shadow:i
 }
 
 /* Keep the example with its scenario. The short exercise is a separate route. */
+.start-choices { margin-top: 16px; }
 .start-choices .actions, .start-choices .start-short {
   display: flex;
   align-items: center;
