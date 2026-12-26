@@ -81,7 +81,7 @@ export const proposedMilestones = [
   { title: "Observer", requirement: "Distinguish observation from inference and explain the limits of what is known." },
   { title: "Discerner", requirement: "Compare traceable claims and revise an interpretation for stated reasons." },
   { title: "Integrator", requirement: "Combine compatible insights while keeping unresolved contradictions visible." },
-  { title: "Commander", requirement: "Document chosen conduct and bounded skill in an ordinary setting, including misses and limits." },
+  { title: "Conduct", requirement: "Document chosen conduct and bounded skill in an ordinary setting, including misses and limits." },
   { title: "Steward", requirement: "Document retention, varied-context transfer, repair and teach-back, with their limits." },
 ] as const;
 

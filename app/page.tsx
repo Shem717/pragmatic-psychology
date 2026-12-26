@@ -64,7 +64,7 @@ export default function Home() {
           added value of the integrated framework remains an open question.
         </p>
         <div className="actions">
-          <Link href="/learn/method">Read the current method ·</Link>
+          <Link href="/learn/method">Read the current method</Link>
           <Link href="/learn">Explore the Dominion Curriculum</Link>
         </div>
       </div><div className="framework-art" aria-hidden="true"><span>UNDERSTANDING · CONDUCT · EXPERIENCE</span></div></section>

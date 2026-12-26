@@ -5,7 +5,7 @@ export const concernGroups = [
   { id: 'feelings', title: 'Worry and emotions' },
   { id: 'habits', title: 'Attention and habits' },
   { id: 'relationships', title: 'Relationships and loss' },
-  { id: 'conditions', title: 'Named conditions' },
+  { id: 'conditions', title: 'Common topics & experiences' },
 ] as const;
 
 type Group = (typeof concernGroups)[number]['id'];

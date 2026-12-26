@@ -9,14 +9,20 @@ function LearningTorch() {
   return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2c1 3-1 3.5-1 5.5 0 1.2 1 2 2 1.5 1-.5 1.5-1.5 1.5-3 2 2 3 3.4 3 5.2a5.5 5.5 0 0 1-11 0C6.5 7.7 10 6 12 2Z" /><path d="M8 16h8M9 18h6M10 18l1 4h2l1-4" /></svg>;
 }
 const instruments = [
-  ["/explore/perspectives", "01", "Perspective Rolodex", "Change the lens."],
+  ["/explore/perspectives", "01", "Perspective Chamber", "Change the lens."],
   [
     "/explore/identity",
     "02",
     "Identity · Competence",
     "Connect belief to conduct.",
   ],
-  ["/evidence", "03", "Evidence Observatory", "Follow what we know."],
+  [
+    "/explore/agency",
+    "03",
+    "Reality · Agency",
+    "Test a meaning against the facts.",
+  ],
+  ["/evidence", "04", "Evidence Observatory", "Follow what we know."],
 ];
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);

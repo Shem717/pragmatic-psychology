@@ -15,7 +15,7 @@ export default function Page() {
       <article className="panel section-pad prose">
         <h2>Working drafts and device storage</h2>
         <p>
-          Personal text lives in memory until you explicitly save. Saved
+          The Reality, Perception &amp; Agency exercise keeps answers in this tab only and clears them on reload unless you export a file. Personal text in the other instruments lives in memory until you explicitly save. Saved
           notebook records use this browser’s IndexedDB database, ppo-notebook.
           Your experience preference (Immersive or Focused) uses the localStorage key
           ppo.preferences.v1. The app does not encrypt these records. Other

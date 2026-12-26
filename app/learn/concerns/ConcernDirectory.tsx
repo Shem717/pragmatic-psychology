@@ -17,7 +17,7 @@ export function ConcernDirectory() {
 
   return <div className={styles.directory}>
     <div className={styles.searchArea}>
-      <label htmlFor="concern-search">Find a concern or condition</label>
+      <label htmlFor="concern-search">Find a concern or topic</label>
       <div className={styles.field}>
         <Search size={20} aria-hidden="true" />
         <input type="search" id="concern-search" ref={input} value={query} onChange={event => setQuery(event.target.value)}
