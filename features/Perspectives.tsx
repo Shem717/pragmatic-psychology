@@ -133,7 +133,7 @@ export function Perspectives({ scenarios, legacyScenarios, sourceContext }: {
       <span className={styles.heroInscription} aria-hidden="true">OBSERVE · CONSIDER · CHOOSE</span>
     </header>
     <div className={styles.threshold}>
-      <p>Educational reflection, not treatment or a validated assessment. A different lens must not excuse mistreatment.</p>
+      <p>Educational reflection, not treatment or a validated assessment.</p>
       <button ref={safetyButton} onClick={showSafety}><Shield size={16} aria-hidden="true" /> Safety before reframing</button>
     </div>
     {safetyMode ? <section className={styles.safety} aria-labelledby="chamber-safety">
@@ -258,7 +258,7 @@ export function Perspectives({ scenarios, legacyScenarios, sourceContext }: {
 
       </div>
       <p className={styles.notice} role="status">{notice || (status === 'Not saved' ? 'Explore freely. Nothing is scored, and no personal writing is required.' : '')}</p>
-      {resolution.kind !== 'unavailable' && context?.resources?.length ? <details className={styles.further}><summary>Optional resources for the fictional example</summary><p>These resources relate to “{selected.title},” not a personalized recommendation.</p><div className={styles.actions}>{context.resources.map((resource) => <Link key={resource.href} href={resource.href}>{resource.label} <ArrowUpRight size={15} aria-hidden="true" /></Link>)}</div><p className={styles.hint}>If difficulties persist or interfere with everyday life, qualified support may be useful. This exercise is not a substitute for care.</p></details> : null}
+      {resolution.kind !== 'unavailable' && context?.resources?.length ? <details className={styles.further}><summary>Optional resources for the fictional example</summary><p>These resources relate to “{selected.title},” not a personalized recommendation.</p><div className={styles.actions}>{context.resources.map((resource) => <Link key={resource.href} href={resource.href}>{resource.label} <ArrowUpRight size={15} aria-hidden="true" /></Link>)}</div><p className={styles.hint}>If difficulties persist, qualified support may be useful.</p></details> : null}
       <div className={styles.bottomLine}><span>Choose clarity, not a compulsory brighter story.</span><Link href="/explore">Stop for now · leave the chamber</Link></div>
     </>}
     <dialog ref={caseDialog} aria-labelledby="new-case-title" onCancel={() => { setPendingCase(null); previousFocus.current?.focus(); }}><h2 id="new-case-title">Open a separate case?</h2><p>Your current case will stay in My notes with its original context. No fields are copied into the new case. Unsaved cases remain only in this tab until you save or export them.</p><p>This does not save, delete or change any existing record on your device.</p><div className={styles.actions}><button autoFocus onClick={cancelCase}>Keep this case open</button><button onClick={() => pendingCase && beginCase(pendingCase)}>Open separate case</button></div></dialog>

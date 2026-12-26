@@ -12,7 +12,7 @@ export default function Page() {
         eyebrow="OPTIONAL LOCAL NOTES / NO ACCOUNT REQUIRED"
         title="My notes."
         accent="Keep what you learn."
-        description="Your optional practice notes, observations and next tests. Saved records stay in this browser on this device, not an online account. Nothing you write here is sent to the Observatory; export a copy when you want a backup."
+        description="Optional practice notes, observations and next tests. Saved records stay on this device. Export a copy when you want a backup."
       />
       <Notebook />
     </div>

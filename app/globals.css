@@ -4,8 +4,8 @@
   --panel: #101a28;
   --panel2: #142132;
   --text: #edf4f5;
-  --muted: #aebfcd;
-  --dim: #8d9faf;
+  --muted: #c5d2de;
+  --dim: #b7c4d1;
   --line: #526c80;
   --line-soft: #2d4053;
   --cyan: #8fe1df;
@@ -654,7 +654,7 @@ main {
   border-left: 2px solid var(--gold);
   background: var(--panel2);
   font-size: 14px;
-  color: var(--muted);
+  color: #d5dee8;
 }
 .split-heading {
   display: flex;
@@ -1692,7 +1692,7 @@ main {
   margin-top: 15px;
 }
 .current-question p {
-  color: var(--muted);
+  color: #d7e0ea;
   max-width: 730px;
 }
 .library-teaser {
@@ -2667,6 +2667,23 @@ main {
 }
 :root[data-mode="Focused"] .frame-node[aria-pressed="true"] {
   box-shadow: inset 0 0 0 1px var(--cyan);
+}
+.research-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.research-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 1px solid #bda06a66;
+  border-radius: 999px;
+  color: #f0d7a4;
+  font-size: 11px;
+  letter-spacing: 0.03em;
 }
 @media (prefers-reduced-motion: reduce) {
   .neural-activity {

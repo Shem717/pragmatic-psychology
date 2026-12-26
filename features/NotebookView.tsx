@@ -123,9 +123,8 @@ export function Notebook() {
             <span className="eyebrow">YOUR PRIVATE WORKSPACE</span>
             <h2>Portable notes. Deliberate saving.</h2>
             <p>
-              Working drafts stay in this tab until you choose to save. Saved
-              records use this browser’s device storage. They are not encrypted
-              by this app or backed up to an account.
+              Drafts stay in this tab until you save. Saved records use this
+              browser’s storage and are not encrypted or backed up to an account.
             </p>
           </div>
           <span className="local-seal">
@@ -172,6 +171,7 @@ export function Notebook() {
             <div className="empty-state-actions">
               <Link className="button primary" href="/explore/perspectives">Explore a situation</Link>
               <Link className="button" href="/explore/identity">Build an action plan</Link>
+              <Link className="button" href="/explore/agency">Test meaning and limits</Link>
               <Link className="button" href="/learn/curriculum/legitimate-authority">Try a Dominion practice</Link>
             </div>
             <p className="fine">Use “Save on this device” inside an activity. Return here to resume, export or add your next observation.</p>

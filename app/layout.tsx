@@ -12,6 +12,18 @@ import "./observatory-room.css";
 import "./library-catalogue.css";
 import "./observatory-imperial.css";
 import "./sovereign-depth.css";
+import "./evidence/evidence.css";
+import "./evidence/atmosphere.css";
+import "./evidence/research/research-review.css";
+import "@/components/FirstReading.module.css";
+import "@/components/SourceCompanion.module.css";
+import "@/features/perspective-chamber/Chamber.module.css";
+import "@/app/learn/concerns/concerns.module.css";
+import "@/app/explore/agency/agency.module.css";
+import "@/features/evidence/EvidenceAtlas.module.css";
+import "@/features/learning-paths/LearningPath.module.css";
+import "@/features/library-benchmark/LibraryBenchmark.module.css";
+import "./evidence/source-qualifications/source-notes.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://pragmatic-psychology.vercel.app"),
   title: {

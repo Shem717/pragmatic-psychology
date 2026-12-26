@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/explore",
     "/explore/perspectives",
     "/explore/identity",
+    "/explore/agency",
     "/evidence",
     "/evidence/source-qualifications/",
     ...sourceNoteRoutes.map(note => sourceNoteHref(note.id)),
@@ -34,6 +35,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return paths.map((path) => ({
     url: "https://pragmatic-psychology.vercel.app" + path,
-    lastModified: path === "/learn" || path === "/learn/concerns/" || path === "/library" || path.startsWith("/library/videos/") ? "2026-11-20" : path.startsWith("/learn/paths/") || path === "/learn/profile" ? "2026-10-26" : "2026-10-25",
+    lastModified: "2026-12-26",
   }));
 }

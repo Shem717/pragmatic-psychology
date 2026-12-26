@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Claim, Source } from "@/lib/content";
 import { claimMapLabels, claimRelationships, relationshipLabels } from "@/lib/evidence";
+import { claimFacet, evidenceTaxonomy } from "@/lib/evidence-taxonomy";
 
 function position(index: number, count: number) {
   const angle = (index * 2 * Math.PI) / count - Math.PI / 2;
@@ -32,15 +33,38 @@ export function Constellation({ claims, visible, active, sources, view, onView, 
         {view === "sources" && relationships.map((r, index) => { const p = position(index, relationships.length); return <line key={r.sourceId} x1="50" y1="50" x2={p.x} y2={p.y} data-role={r.role} />; })}
       </svg>
       <div className="research-map-core" aria-hidden="true"><span className="research-core-star">✦</span><span>{view === "claims" ? "THE OPEN QUESTION" : "SELECTED CLAIM"}</span><strong>{view === "claims" ? <>What enables<br /> lasting change?</> : active ? claimMapLabels[active.slug] ?? active.shortTitle : "No matching claim"}</strong>{view === "sources" && <small>{relationships.length} source connections</small>}</div>
-      {view === "claims" ? compactClaims ?? visible.map((claim) => {
+      {view === "claims" ? compactClaims ?? (denseClaims ? evidenceTaxonomy.domains.map((domain) => {
+        const grouped = visible.filter((claim) => claimFacet(claim.id)?.domainLinks.some((link) => link.domainId === domain.id && link.relation === "subject"));
+        if (!grouped.length) return null;
+        return <section key={domain.id} className="research-claim-group" aria-label={domain.title}>
+          <h3>{domain.title}</h3>
+          <div>{grouped.map((claim) => {
+            const selected = active?.id === claim.id;
+            return <button key={claim.id} className="research-claim-star" title={claim.title} aria-pressed={selected} aria-controls="claim-inspector" onClick={() => onSelect(claim.id)}>
+              <span className="research-star-dot" aria-hidden="true" /><span>{claimMapLabels[claim.slug] ?? claim.shortTitle}</span>
+              {selected && <small aria-hidden="true">Selected</small>}
+            </button>;
+          })}</div>
+        </section>;
+      }).concat((() => {
+        const groupedIds = new Set(evidenceTaxonomy.domains.flatMap((domain) => visible.filter((claim) => claimFacet(claim.id)?.domainLinks.some((link) => link.domainId === domain.id && link.relation === "subject")).map((claim) => claim.id)));
+        const leftover = visible.filter((claim) => !groupedIds.has(claim.id));
+        return leftover.length ? [<section key="other-claims" className="research-claim-group" aria-label="Other claims"><h3>Other claims</h3><div>{leftover.map((claim) => {
+          const selected = active?.id === claim.id;
+          return <button key={claim.id} className="research-claim-star" title={claim.title} aria-pressed={selected} aria-controls="claim-inspector" onClick={() => onSelect(claim.id)}>
+            <span className="research-star-dot" aria-hidden="true" /><span>{claimMapLabels[claim.slug] ?? claim.shortTitle}</span>
+            {selected && <small aria-hidden="true">Selected</small>}
+          </button>;
+        })}</div></section>] : [];
+      })()) : visible.map((claim) => {
         const p = position(claims.indexOf(claim), claims.length);
         const selected = active?.id === claim.id;
-        return <button key={claim.id} className="research-claim-star" style={denseClaims ? undefined : { left: p.x + "%", top: p.y + "%" }}
+        return <button key={claim.id} className="research-claim-star" style={{ left: p.x + "%", top: p.y + "%" }}
           title={claim.title} aria-pressed={selected} aria-controls="claim-inspector" onClick={() => onSelect(claim.id)}>
           <span className="research-star-dot" aria-hidden="true" /><span>{claimMapLabels[claim.slug] ?? claim.shortTitle}</span>
           {selected && <small aria-hidden="true">Selected</small>}
         </button>;
-      }) : relationships.map((r, index) => {
+      })) : relationships.map((r, index) => {
         const source = sources.find((s) => s.id === r.sourceId);
         if (!source) return null;
         const p = position(index, relationships.length);

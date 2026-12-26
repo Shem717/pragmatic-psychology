@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { content } from "@/lib/content";
 import { PageIntro } from "@/components/UI";
+import { ResearchSummary } from "@/components/ResearchSummary";
 export const metadata = {
   title: "Research register",
   alternates: { canonical: "/research" },
@@ -33,7 +34,7 @@ export default function Page() {
                   {r.subtype} · {r.status}
                 </small>
                 <p>
-                  {r.summary.replace(new RegExp("^" + r.id + "[: —]*"), "")}
+                  <ResearchSummary id={r.id} summary={r.summary} />
                 </p>
               </span>
               <ArrowUpRight size={19} aria-hidden="true" />

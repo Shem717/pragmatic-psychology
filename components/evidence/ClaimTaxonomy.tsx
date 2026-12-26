@@ -7,7 +7,7 @@ export function ClaimTaxonomy({ claim, disciplines, compact = false, domainId = 
   const facet = claimFacet(claim.id);
   const connection = facet?.domainLinks.find((link) => link.domainId === domainId);
   return <section className={styles.claimFacets} aria-label="Claim classification and editorial topic connections">
-    <div className={styles.disposition}><span className={styles.eyebrow}>BOUNDED DISPOSITION / NOT A SCORE</span><strong>{dispositionLabels[facet?.disposition || 'not-appraised']}</strong><p>{facet?.dispositionRationale || 'This claim remains in the canonical register. Its topic links and disposition summary have not yet been categorized.'}</p></div>
+    <div className={styles.disposition}><span className={styles.eyebrow}>How this claim is bounded · not a score</span><strong>{dispositionLabels[facet?.disposition || 'not-appraised']}</strong><p>{facet?.dispositionRationale || 'This claim remains in the canonical register. Its topic links and disposition summary have not yet been categorized.'}</p></div>
     <p className={styles.reviewProcess}><strong>Review process</strong><br />{claim.reviewer}. {claim.reviewStatus === 'educational-review' ? 'Editorial review is not clinical validation or a systematic-review certainty grade.' : `Recorded state: ${claim.reviewStatus}.`}</p>
     {connection && <p className={styles.mappingNote}><strong>{domainRelationLabels[connection.relation]}</strong> · {connection.rationale}</p>}
     <details><summary>{compact ? 'Topic & curriculum connections' : 'Where this claim connects—and why'}</summary>

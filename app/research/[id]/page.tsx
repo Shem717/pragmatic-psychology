@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
 import { PageIntro } from "@/components/UI";
+import { splitResearchSummary } from "@/lib/research-display";
 export function generateStaticParams() {
   return content.research.map((r) => ({ id: r.id }));
 }
@@ -29,11 +30,18 @@ export default async function Page({
       <PageIntro scene="quiet"
         eyebrow={r.id + " / " + r.subtype}
         title={r.id}
-        description={r.summary}
+        description={splitResearchSummary(r.id, r.summary).body}
       />
       <dl className="archive-ledger-meta" aria-label="Research record metadata"><div><dt>Identifier</dt><dd>{r.id}</dd></div><div><dt>Record type</dt><dd>{r.subtype}</dd></div><div><dt>Status</dt><dd>{r.status}</dd></div><div><dt>Editorial review</dt><dd>{r.reviewedAt}</dd></div></dl>
       <section className="panel section-pad prose archive-record">
         <span className="badge">{r.status}</span>
+        {splitResearchSummary(r.id, r.summary).tags.length > 0 && (
+          <p className="research-tag-row">
+            {splitResearchSummary(r.id, r.summary).tags.map((tag) => (
+              <span className="research-tag" key={tag}>{tag}</span>
+            ))}
+          </p>
+        )}
         <h2>Preserve the distinction.</h2>
         <p>
           {r.subtype === "Normative safety restriction"

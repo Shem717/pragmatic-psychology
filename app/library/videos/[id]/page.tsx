@@ -27,11 +27,13 @@ export default async function Page({ params }: PageProps) {
   const edition = getCompanionEdition(id);
   if (!video || !edition) notFound();
   const watchUrl = "https://www.youtube.com/watch?v=" + id;
-  const originalTitle = <p><strong>Original video title: </strong><a href={watchUrl}>{edition.original.title} <ArrowUpRight size={17} aria-hidden="true" /></a></p>;
+  const displayTitle = id === "nqWsMb06W0I" ? "Sovereign Psychology and the Loneliness Epidemic" : edition.overview.title;
+  const originalTitle = <p className="fine"><strong>Original video title: </strong><a href={watchUrl}>{edition.original.title} <ArrowUpRight size={17} aria-hidden="true" /></a></p>;
 
   return <div className="video-reading archive-route archive-library">
     <div id={edition.overview.id} tabIndex={-1}>
       <PageIntro scene="library" eyebrow={"VIDEO COMPANION / " + romanNumeral(video.episode) + " OF VII"} title={edition.overview.title} description={edition.overview.text}>
+        {id === "nqWsMb06W0I" ? originalTitle : null}
         <p id={edition.shelf.id} tabIndex={-1} className="fine">{edition.shelf.title} · {edition.shelf.text}</p>
       </PageIntro>
     </div>
@@ -63,9 +65,9 @@ export default async function Page({ params }: PageProps) {
       <span className="small-label">III / RETURN TO THE DISCUSSION</span><h2>{edition.watch.title}</h2><p>{edition.watch.text}</p>
       {edition.original.text ? <>
         <div id={edition.original.id} tabIndex={-1}>{originalTitle}<p>{edition.original.text}</p></div>
-        <Video id={id} title={edition.original.title} />
+        <Video id={id} title={displayTitle} />
       </> : <>
-        <Video id={id} title={edition.original.title} />
+        <Video id={id} title={displayTitle} />
         <div id={edition.original.id} tabIndex={-1}>{originalTitle}</div>
       </>}
     </section>
